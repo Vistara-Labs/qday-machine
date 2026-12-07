@@ -56,6 +56,7 @@ At 21:09 UTC the one-screen drill (`drill-simple-2.cast`) gave `4 of 7 connectio
 | `drill.cast` | asciinema recording of `docker run --rm -it --cap-add=NET_ADMIN --cap-add=NET_RAW qday-machine`, 180x48 |
 | `drill-simple.cast` | one-screen version of the drill for video (`show/simple.sh`, same six tools through the gate in enforce mode, no pqup). Re-run the next day, same result: 3 of 7 connections post-quantum end to end; 4 blocked by GitHub, npm, Stripe, Docker |
 | `ssh-fix.cast` | `show/ssh-fix-demo.sh`: the Mac's ssh to GitHub through the gate, before and after the one-line fix |
+| `board.cast` | `show/board.sh`: the six tools in parallel through the gate, one screen, recorded 21:23 UTC: 4 of 7 connections post-quantum end to end; 3 blocked by Docker, GitHub, Stripe. `video/qday-launch.mp4` is this followed by the SSH fix (21 s) |
 | `drill-simple-2.cast` | the same, recorded at 21:09 UTC, after npm switched |
 | `video/qday-demo.mp4` | `drill-simple-2` followed by `ssh-fix`, 52 s. Also each clip alone, the 20:30 clip (`drill-simple.mp4`), and `drill.mp4` (the full six-pane drill) |
 | `ledger.txt` | final ledger line |

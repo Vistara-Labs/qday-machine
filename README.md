@@ -41,6 +41,12 @@ docker run --rm -it --cap-add=NET_ADMIN --cap-add=NET_RAW qday-machine
 
 (Intel Mac or amd64 Linux: `--platform linux/amd64`. Watch-only, nothing killed: add `on` at the end.)
 
+The GIF above is the one-screen board, which runs all six tools at once:
+
+```bash
+docker run --rm -it --cap-add=NET_ADMIN --cap-add=NET_RAW --entrypoint bash qday-machine /opt/qday/show/board.sh
+```
+
 Six everyday tools run through a gate: `git clone`, `pip install`, `npm install`, and `curl` to Anthropic, Stripe and Docker's registry CDN. The gate resets every TLS or SSH connection that did not negotiate a post-quantum hybrid key exchange (ML-KEM, or sntrup for SSH). `pqup` then applies the fixes that are possible from the client side and the tools run again. Every number on screen is counted from the gate's log.
 
 From an Apple M4 Pro on 7 December 2026 ([`results/mac-2026-12-07/`](results/mac-2026-12-07/)):
