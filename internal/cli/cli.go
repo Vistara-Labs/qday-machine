@@ -527,6 +527,7 @@ server's key-exchange list. No data, no login.
 	asMD := fs.Bool("markdown", false, "print a Markdown table (CI step summary, issues)")
 	share := fs.Bool("share", false, "print a short summary you can post")
 	git := fs.Bool("git", false, "also scan git hosting SSH endpoints (GitHub, GitLab, Bitbucket, ...)")
+	sshOffer := fs.Bool("ssh-offer", false, "SSH: report whether the server offers ML-KEM, instead of what your ssh would negotiate")
 	outJSON := fs.String("out-json", "", "also write JSON to this file")
 	failOn := fs.Bool("fail-on-classical", false, "exit 3 if any reachable endpoint is classical")
 	// Accept flags after positional arguments too: qday scan . --full
@@ -545,6 +546,9 @@ server's key-exchange list. No data, no login.
 	}
 	if err := fs.Parse(flagArgs); err != nil {
 		return 2
+	}
+	if *sshOffer {
+		scan.SSHMode = scan.SSHOffer
 	}
 	var targets []scan.Target
 	what := "common developer endpoints"
@@ -586,9 +590,9 @@ server's key-exchange list. No data, no login.
 	}
 	switch {
 	case project:
-		what = "the services my project depends on"
+		what = "endpoints this project depends on"
 	case len(targets) > 0:
-		what = "these endpoints"
+		what = "endpoints checked"
 	default:
 		targets = scan.TLSTargets(scan.DevEndpoints)
 	}
@@ -619,7 +623,7 @@ server's key-exchange list. No data, no login.
 	case *asMD:
 		fmt.Print(scan.Markdown(results))
 	case *share:
-		fmt.Print(scan.Share(results, what))
+		fmt.Print(scan.Share(results, what, time.Now()))
 	default:
 		fmt.Print(scan.Format(results, *full || project, project))
 	}

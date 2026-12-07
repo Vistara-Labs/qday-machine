@@ -18,7 +18,7 @@ jobs:
       - name: Scan
         run: |
           stamp=$(date -u +%Y-%m-%dT%H%MZ)
-          ./qday scan --git --json \
+          ./qday scan --git --ssh-offer --json \
             | jq --arg v "GitHub Actions ubuntu-latest (US)" '. + {vantage: $v}' \
             > "scoreboard/data/$stamp.json"
           (cd scoreboard/data && ls -1 2*.json | sort | jq -R . | jq -s . > index.json)

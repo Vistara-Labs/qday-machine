@@ -5,6 +5,7 @@ import (
 	"crypto/tls"
 	"fmt"
 	"net"
+	"os/exec"
 	"strconv"
 	"strings"
 	"sync"
@@ -46,6 +47,37 @@ type Result struct {
 	PQ      bool   `json:"pq"`
 	Failed  bool   `json:"unreachable"`
 	Detail  string `json:"detail"`
+	// SSH only: whether the server lists ML-KEM or sntrup at all.
+	ServerOffersPQ bool `json:"server_offers_pq,omitempty"`
+}
+
+// SSHMode chooses what an SSH result means.
+//
+//	SSHLocal: what this machine's ssh (with its config) would negotiate.
+//	          Post-quantum only if that algorithm is ML-KEM or sntrup.
+//	SSHOffer: whether the server offers a post-quantum algorithm at all
+//	          (a server-side scoreboard; labeled "offers").
+var SSHMode = SSHLocal
+
+const (
+	SSHLocal = "local"
+	SSHOffer = "offer"
+)
+
+// localSSHKex returns the KexAlgorithms this machine's ssh would send to
+// host:port, from `ssh -G` (user config, system config and defaults). Nil
+// when ssh is not installed.
+var localSSHKex = func(host string, port int) []string {
+	out, err := exec.Command("ssh", "-G", "-p", strconv.Itoa(port), host).Output()
+	if err != nil {
+		return nil
+	}
+	for _, line := range strings.Split(string(out), "\n") {
+		if v, ok := strings.CutPrefix(line, "kexalgorithms "); ok {
+			return strings.Split(strings.TrimSpace(v), ",")
+		}
+	}
+	return nil
 }
 
 // ParseTarget accepts host, host:port, https://host[:port][/path],
@@ -216,18 +248,7 @@ func probeSSH(ctx context.Context, t Target) Result {
 					res.Failed, res.Detail = true, "unparseable SSH"
 					return res
 				}
-				for _, alg := range k.KexAlgs {
-					if sshkex.PQKex[alg] {
-						res.PQ, res.Group = true, alg
-						res.Detail = "post-quantum offered"
-						return res
-					}
-				}
-				if len(k.KexAlgs) > 0 {
-					res.Group = k.KexAlgs[0]
-				}
-				res.Detail = "no post-quantum key exchange offered"
-				return res
+				return decideSSH(res, k.KexAlgs)
 			}
 		}
 		if rerr != nil {
@@ -249,4 +270,52 @@ func isSCPRemote(s string) bool {
 	}
 	_, err := strconv.Atoi(path)
 	return err != nil
+}
+
+// decideSSH fills an SSH result from the server's KexAlgorithms.
+func decideSSH(res Result, server []string) Result {
+	offered := ""
+	for _, alg := range server {
+		if sshkex.PQKex[alg] {
+			offered = alg
+			break
+		}
+	}
+	res.ServerOffersPQ = offered != ""
+	if SSHMode == SSHOffer {
+		if offered != "" {
+			res.PQ, res.Group, res.Detail = true, offered, "server offers post-quantum"
+		} else {
+			if len(server) > 0 {
+				res.Group = server[0]
+			}
+			res.Detail = "server offers no post-quantum key exchange"
+		}
+		return res
+	}
+	client := localSSHKex(res.Host, res.Port)
+	if client == nil {
+		res.Group = offered
+		if offered != "" {
+			res.Detail = "server offers post-quantum; no local ssh to check what you would negotiate"
+		} else {
+			res.Detail = "server offers no post-quantum key exchange"
+		}
+		return res
+	}
+	alg, ok := sshkex.Negotiate(client, server)
+	if !ok {
+		res.Detail = "no common key exchange with your ssh"
+		return res
+	}
+	res.Group = alg
+	switch {
+	case sshkex.PQKex[alg]:
+		res.PQ, res.Detail = true, "post-quantum with your ssh config"
+	case offered != "":
+		res.Detail = "server offers " + offered + " but your ssh picks " + alg + "; add KexAlgorithms ^mlkem768x25519-sha256"
+	default:
+		res.Detail = "server offers no post-quantum key exchange"
+	}
+	return res
 }

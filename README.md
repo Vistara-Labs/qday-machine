@@ -1,90 +1,87 @@
-# qday-machine
+# qday
 
-**Which of the servers your tools depend on would still work if classical key exchange were switched off? Find out in one command, and make git post-quantum with one line of config.**
+**Which of your dependencies actually use post-quantum key exchange?**
 
-![qday demo: six developer tools through a post-quantum gate, then git over SSH fixed with one line](docs/demo.gif)
+qday checks from your machine. Point it at a project and it tells you which connections negotiate a post-quantum hybrid key (ML-KEM), which stay classical, and which it couldn't reach. It makes one handshake per endpoint. It does not install packages, log in anywhere, or change your network settings.
 
-## Check your own project
+![qday fire drill: six developer tools through a post-quantum gate, then git over SSH fixed with one line](docs/demo.gif)
 
-No Docker needed. qday is a single Go binary:
+## Try it in a minute
 
-```bash
-go install github.com/Vistara-Labs/qday-machine/cmd/qday@latest
-
-qday scan .                                # the services this project depends on
-qday scan --git                            # 133 common developer endpoints, plus git hosts over SSH
-qday scan api.stripe.com ssh://github.com  # anything you name; --hosts file.txt for a list
-qday scan . --share                        # a short summary you can post
-```
-
-`qday scan .` reads `package.json`, `requirements*.txt`, `pyproject.toml`, `go.mod`, `Cargo.toml`, lockfiles, `.npmrc`, Dockerfiles, compose files and git remotes. From those it works out the registries, API hosts (from known SDKs such as `stripe`, `openai`, `@sentry/*` and `boto3`) and git servers the project talks to. It never opens `.env` files or key files, and it skips `node_modules` and `vendor`. It sends one handshake per endpoint and nothing else: TLS stops after the handshake, and SSH stops after reading the server's list of key exchanges.
-
-```
-# excerpt, from a test project
-classical     api.stripe.com            TLS1.3  X25519          <- package.json (stripe)
-classical     production.cloudflare.docker.com  TLS1.2  X25519  <- Dockerfile
-post-quantum  api.anthropic.com         TLS1.3  X25519MLKEM768  <- api/requirements.txt (anthropic)
-post-quantum  registry.npmjs.org        TLS1.3  X25519MLKEM768  <- package.json
-post-quantum  ssh://github.com          SSH     mlkem768x25519-sha256  <- .git/config
-```
-
-Other output formats: `--json`, `--markdown`, and `--fail-on-classical`, which exits 3 when anything is classical.
-
-## Run the drill
-
-The drill blocks every classical handshake on a dev box and shows which tools break. It runs in a container because it rewrites the container's firewall:
+Go 1.27+, macOS or Linux. No Docker, account or API key needed.
 
 ```bash
-docker buildx build --platform linux/arm64 -t qday-machine --load . && \
-docker run --rm -it --cap-add=NET_ADMIN --cap-add=NET_RAW qday-machine
+go install github.com/Vistara-Labs/qday-machine/cmd/qday@v1.0.0
+qday scan registry.npmjs.org api.stripe.com ssh://github.com
 ```
 
-(Intel Mac or amd64 Linux: `--platform linux/amd64`. Watch-only, nothing killed: add `on` at the end.)
+If your shell can't find `qday`, it is in `$(go env GOPATH)/bin`.
 
-The GIF above is the one-screen board, which runs all six tools at once:
+Then, from a repository you trust:
 
 ```bash
+qday scan .            # endpoints this project depends on
+qday scan . --full     # also list the post-quantum ones, with the file that named each
+qday scan . --share    # counts only, safe to post
+qday scan --git        # 133 common developer endpoints plus git hosts over SSH
+```
+
+From a small test project (`package.json` with `stripe` and `openai`, `requirements.txt` with `anthropic`, a Dockerfile, a GitHub remote), on 7 December 2026:
+
+```
+classical     api.stripe.com                    TLS1.3  X25519              <- package.json (stripe)
+classical     production.cloudflare.docker.com  TLS1.2  X25519              <- Dockerfile
+classical     ssh://github.com                  SSH     ecdh-sha2-nistp256  (server offers ML-KEM; your ssh picks classical)  <- .git/config
+post-quantum  api.anthropic.com                 TLS1.3  X25519MLKEM768      <- api/requirements.txt (anthropic)
+post-quantum  api.openai.com                    TLS1.3  X25519MLKEM768      <- package.json (openai)
+post-quantum  registry.npmjs.org                TLS1.3  X25519MLKEM768      <- package.json
+...
+3 classical, 7 post-quantum end to end, 0 unreachable
+SSH fix: add `KexAlgorithms ^mlkem768x25519-sha256` under that Host in ~/.ssh/config
+```
+
+`qday scan .` infers targets from manifests and lockfiles (`package.json`, `requirements*.txt`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `.npmrc` and others), Dockerfiles, compose files, git remotes, and the default API hosts of known SDKs (`stripe`, `openai`, `@sentry/*`, `boto3` and more). That is not a complete list of the connections your application makes. It never opens `.env` or key files and skips `node_modules` and `vendor`. It connects to the hosts it finds, so don't run it on a project you don't trust.
+
+### Reading the result
+
+- **TLS, post-quantum:** the handshake from this machine negotiated a hybrid ML-KEM group (Go's TLS client, which offers `X25519MLKEM768`).
+- **TLS, classical:** the server chose a classical group, or only speaks TLS 1.2.
+- **SSH:** qday reads the server's list of key exchanges (it never logs in), reads what *your* ssh would offer (`ssh -G`, which includes your config and the system's), and applies SSH's rule: the first algorithm on your list that the server also supports wins. Post-quantum only if that is ML-KEM or sntrup. Stock macOS ssh puts classical P-256 first, so GitHub comes out classical until you add the line above. `--ssh-offer` reports instead whether the server offers post-quantum at all.
+- **Unreachable:** no conclusion, and not counted either way.
+
+`--share` prints counts only: no hostnames, paths or project names. The other outputs (plain, `--json`, `--markdown`) include hostnames and file paths, which can be internal; review them before posting. `--fail-on-classical` exits 3 when anything is classical.
+
+## The fire drill (in the video)
+
+The drill turns off every classical handshake on a disposable Linux container and runs six everyday developer operations through it: `git clone` over HTTPS, `pip install`, `npm install`, and `curl` to the Anthropic API, the Stripe API and Docker's registry CDN. The two API rows and the Docker row test that a TLS connection succeeds; the Docker row is a CDN connection, not a full image pull. The gate resets any TLS or SSH connection that did not negotiate a post-quantum hybrid. The firewall rules live only inside the container and disappear when it exits. Every verdict on screen comes from the gate's log: "killed" means the gate logged a kill for that server.
+
+```bash
+git clone https://github.com/Vistara-Labs/qday-machine && cd qday-machine
+docker buildx build --platform linux/arm64 -t qday-machine --load .     # Intel/amd64: linux/amd64
 docker run --rm -it --cap-add=NET_ADMIN --cap-add=NET_RAW --entrypoint bash qday-machine /opt/qday/show/board.sh
 ```
 
-Six everyday tools run through a gate: `git clone`, `pip install`, `npm install`, and `curl` to Anthropic, Stripe and Docker's registry CDN. The gate resets every TLS or SSH connection that did not negotiate a post-quantum hybrid key exchange (ML-KEM, or sntrup for SSH). `pqup` then applies the fixes that are possible from the client side and the tools run again. Every number on screen is counted from the gate's log.
+The full narrated drill, which then applies the client-side fixes and reruns: `docker run --rm -it --cap-add=NET_ADMIN --cap-add=NET_RAW qday-machine` (add `on` at the end for watch-only, nothing killed).
 
 From an Apple M4 Pro on 7 December 2026 ([`results/mac-2026-12-07/`](results/mac-2026-12-07/)):
 
 | UTC | Result |
 |---|---|
 | 14:29 and 20:30 | `3 of 7 connections post-quantum end to end; 4 blocked by GitHub, npm, Stripe, Docker` |
-| 21:09 | `4 of 7 connections post-quantum end to end; 3 blocked by GitHub, Stripe, Docker` |
+| 21:09 and 21:51 | `4 of 7 connections post-quantum end to end; 3 blocked by GitHub, Stripe, Docker` |
 
-**npm's registry switched to post-quantum on 7 December.** From this network it answered with TLS 1.2 at 20:30 UTC and negotiated `X25519MLKEM768` by 21:05 UTC. `registry.yarnpkg.com` was also TLS 1.2 at 14:30 UTC and post-quantum by 21:07 UTC (it was not checked at 20:30). The scoreboard (below) exists to catch changes like this.
+From this network, npm's registry answered with TLS 1.2 at 20:30 UTC and negotiated `X25519MLKEM768` by 21:05 UTC. That is one vantage point; CDNs can answer differently elsewhere.
 
-At 21:09, pip (pypi.org, files.pythonhosted.org), npm and api.anthropic.com negotiated `X25519MLKEM768`. github.com over HTTPS chose `secp256r1`, api.stripe.com chose `x25519`, and production.cloudflare.docker.com only speaks TLS 1.2. No client setting changes what a server chooses.
-
-## In CI
-
-```yaml
-- uses: actions/checkout@v4
-- uses: Vistara-Labs/qday-machine@v1
-  with:
-    fail-on-classical: false   # true to fail the build
-```
-
-It writes a table to the job summary and a warning for each classical endpoint, with the file that named it.
-
-## Scoreboard
-
-[`scoreboard/`](scoreboard/) is a static page fed by a daily GitHub Actions scan (`.github/workflows/scoreboard.yml`). It shows the latest result for every endpoint, what changed since the previous scan, and per-endpoint history. Each snapshot records its vantage point. The first two snapshots come from the Mac run above, and they show the npm and Yarn registries switching.
+A server's choice of key exchange is the server's. No client setting turns a classical server into a post-quantum one; the only client-side fix is when the server already offers post-quantum and the client isn't picking it, which is the SSH case below.
 
 ## Caveats
 
 - **This is a simulation.** It shows what a machine would look like if classical key exchange stopped being acceptable. It does not show that X25519, P-256 or any other curve is broken. **No elliptic curve is publicly known to be broken.**
-- **Key exchange only.** Post-quantum here means the session keys were agreed with ML-KEM, which is what protects recorded traffic from later decryption. Certificates, SSH host keys and signatures are still classical on every endpoint tested.
-- The gate is a policy filter and does not decrypt anything. It reads the key-exchange group that TLS 1.3 (ServerHello `key_share`) and SSH (both KEXINITs) already send in the clear, then splices the connection or resets it before the handshake finishes.
-- A connection counts as post-quantum only if ML-KEM (or sntrup for SSH) was negotiated on the real end-to-end connection. `pqup --shield-local` wraps a connection in a loopback ML-KEM hop, but the last hop to the server stays classical, so those connections are labeled and not counted.
-- Results depend on the network and the day. CDNs and anycast can answer differently from different places, and servers change: npm changed during the run above.
-- Only TCP is gated. UDP 443 is rejected so QUIC falls back to TCP.
-
-Why it matters: traffic recorded today can be stored and decrypted later if classical key exchange is ever broken ("harvest now, decrypt later"). A post-quantum key exchange closes that gap, and many servers already offer one.
+- **Key exchange only.** Post-quantum here means the session keys were agreed with ML-KEM, which is what protects recorded traffic from later decryption ("harvest now, decrypt later"). Certificates, SSH host keys and signatures are still classical on every endpoint tested.
+- The gate is a policy filter and decrypts nothing. It reads the key-exchange group that TLS 1.3 (ServerHello `key_share`) and SSH (both KEXINITs) send in the clear, then splices the connection or resets it.
+- A connection counts as post-quantum only if ML-KEM (or sntrup for SSH) was negotiated on the real end-to-end connection. `pqup --shield-local` wraps a connection in a loopback ML-KEM hop, but the last hop stays classical, so those connections are labeled and not counted.
+- Results depend on the network and the day. Only TCP is gated; UDP 443 is rejected so QUIC falls back to TCP.
+- Experimental, not yet running: a GitHub Action (`action.yml`), a daily scoreboard (`scoreboard/`) and a prebuilt image. Use the commands above.
 
 ## The fix that works today: git over SSH
 

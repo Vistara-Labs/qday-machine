@@ -72,12 +72,21 @@ func Format(results []Result, full, sources bool) string {
 	var b strings.Builder
 	for _, r := range ordered(results, full) {
 		line := fmt.Sprintf("%-13s %-40s %-7s %s", kind(r), r.Label(), r.Version, r.Group)
+		if r.Protocol == "ssh" && !r.PQ && r.ServerOffersPQ {
+			line += "  (server offers ML-KEM; your ssh picks classical)"
+		}
 		if sources && len(r.Sources) > 0 {
 			line = fmt.Sprintf("%-80s  <- %s", strings.TrimRight(line, " "), strings.Join(r.Sources, ", "))
 		}
 		b.WriteString(strings.TrimRight(line, " ") + "\n")
 	}
 	b.WriteString(Count(results).Tally() + "\n")
+	for _, r := range results {
+		if r.Protocol == "ssh" && !r.PQ && r.ServerOffersPQ {
+			b.WriteString("SSH fix: add `KexAlgorithms ^mlkem768x25519-sha256` under that Host in ~/.ssh/config\n")
+			break
+		}
+	}
 	return b.String()
 }
 
@@ -108,30 +117,39 @@ func Markdown(results []Result) string {
 		if r.Failed {
 			group = r.Detail
 		}
+		if r.Protocol == "ssh" && !r.PQ && r.ServerOffersPQ {
+			group += " (server offers ML-KEM; set `KexAlgorithms ^mlkem768x25519-sha256`)"
+		}
 		fmt.Fprintf(&b, "| %s | `%s` | %s | %s | %s |\n", icon[kind(r)], r.Label(), r.Protocol, group, strings.Join(r.Sources, ", "))
 	}
 	fmt.Fprintf(&b, "\n**%s**\n", Count(results).Tally())
 	return b.String()
 }
 
-// Share is a short, postable summary. what names the scanned set, e.g. "the
-// services my project depends on".
-func Share(results []Result, what string) string {
+// Share is a short, postable summary with counts only: no hostnames, paths
+// or project names, so it is safe to paste publicly.
+func Share(results []Result, scope string, when time.Time) string {
 	c := Count(results)
-	reached := c.PQ + c.Classical
-	var b strings.Builder
-	fmt.Fprintf(&b, "I checked %s for post-quantum key exchange: %d of %d negotiate ML-KEM today.\n", what, c.PQ, reached)
-	var still []string
-	for _, r := range ordered(results, false) {
-		g := r.Group
-		if r.Version == "TLS1.2" {
-			g = "TLS 1.2"
+	var tls, ssh Counts
+	for _, r := range results {
+		one := Count([]Result{r})
+		dst := &tls
+		if r.Protocol == "ssh" {
+			dst = &ssh
 		}
-		still = append(still, fmt.Sprintf("%s (%s)", r.Label(), g))
+		dst.PQ += one.PQ
+		dst.Classical += one.Classical
+		dst.Unreachable += one.Unreachable
 	}
-	if len(still) > 0 {
-		fmt.Fprintf(&b, "Still classical: %s.\n", strings.Join(still, ", "))
+	var b strings.Builder
+	fmt.Fprintf(&b, "Post-quantum key exchange check, %s (qday)\n", when.UTC().Format("2006-01-02"))
+	fmt.Fprintf(&b, "%d of %d %s negotiated ML-KEM.\n", c.PQ, c.PQ+c.Classical, scope)
+	if ssh.PQ+ssh.Classical > 0 {
+		fmt.Fprintf(&b, "TLS: %d of %d. SSH, with my ssh config: %d of %d.\n", tls.PQ, tls.PQ+tls.Classical, ssh.PQ, ssh.PQ+ssh.Classical)
 	}
-	b.WriteString("Key exchange only; no curve is publicly broken. Checked with qday: https://github.com/Vistara-Labs/qday-machine\n")
+	if c.Unreachable > 0 {
+		fmt.Fprintf(&b, "%d not reachable (not counted).\n", c.Unreachable)
+	}
+	b.WriteString("Key exchange only. No curve is publicly broken. github.com/Vistara-Labs/qday-machine\n")
 	return b.String()
 }
