@@ -1,0 +1,48 @@
+# git over SSH to GitHub through the qday gate (enforce), from the Mac's own OpenSSH.
+# Gate: qday-machine image, `qday gate` as an HTTP CONNECT proxy on 127.0.0.1:18443.
+# Client: macOS /usr/bin/ssh via ProxyCommand=nc -X connect. Key stays in the Mac's agent.
+# Excerpt of ssh -vv: only version, kex, auth-result and close lines. Username redacted.
+
+## A. stock macOS ssh: ssh -T git@github.com   (A exit=255)
+OpenSSH_9.9p2, LibreSSL 3.3.6
+debug1: Remote protocol version 2.0, remote software version 91c8027f
+Connection closed by UNKNOWN port 65535
+# ssh prints no "kex: algorithm" line here: the gate read both KEXINITs, saw the
+# choice would be ecdh-sha2-nistp256, and reset the connection first.
+# The same command without the gate, run earlier on this Mac, printed:
+#   debug1: kex: algorithm: ecdh-sha2-nistp256
+#   Authenticated to github.com ([<github ip>]:22) using "publickey".
+# Cause: macOS ships /etc/ssh/crypto.conf (included for Host * by
+# /etc/ssh/ssh_config.d/100-macos.conf) with
+#   KexAlgorithms ^ecdh-sha2-nistp256
+# which moves classical P-256 ECDH ahead of ML-KEM. OpenSSH 9.9p2 supports
+# mlkem768x25519-sha256 (ssh -Q kex), so the fix is client config only.
+
+## B. ssh -o KexAlgorithms=^mlkem768x25519-sha256 -T git@github.com   (B exit=1; 1 is GitHub's normal 'no shell access')
+OpenSSH_9.9p2, LibreSSL 3.3.6
+debug1: Remote protocol version 2.0, remote software version 91c8027f
+debug1: kex: algorithm: mlkem768x25519-sha256
+debug1: kex: host key algorithm: ssh-ed25519
+debug1: kex: server->client cipher: aes128-gcm@openssh.com MAC: <implicit> compression: none
+debug1: kex: client->server cipher: aes128-gcm@openssh.com MAC: <implicit> compression: none
+Authenticated to github.com (via proxy) using "publickey".
+Transferred: sent 3492, received 3864 bytes, in 0.4 seconds
+debug1: Exit status 1
+Hi <user>! You've successfully authenticated, but GitHub does not provide shell access.
+
+## C. git clone --depth 1 git@github.com:octocat/Hello-World.git with the same option in GIT_SSH_COMMAND   (C exit=0)
+Cloning into 'hello'...
+OpenSSH_9.9p2, LibreSSL 3.3.6
+debug1: Remote protocol version 2.0, remote software version 91c8027f
+debug1: kex: algorithm: mlkem768x25519-sha256
+debug1: kex: host key algorithm: ssh-ed25519
+debug1: kex: server->client cipher: aes128-gcm@openssh.com MAC: <implicit> compression: none
+debug1: kex: client->server cipher: aes128-gcm@openssh.com MAC: <implicit> compression: none
+Authenticated to github.com (via proxy) using "publickey".
+Transferred: sent 4080, received 4916 bytes, in 1.2 seconds
+debug1: Exit status 0
+
+## gate verdicts (gate.jsonl, in order A, B, C)
+ssh ecdh-sha2-nistp256 kill
+ssh mlkem768x25519-sha256 allow
+ssh mlkem768x25519-sha256 allow

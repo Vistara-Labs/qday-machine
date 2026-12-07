@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-quantum scoreboard</title>
+<meta name="description" content="Which developer endpoints negotiate post-quantum key exchange (ML-KEM), scanned daily.">
+<style>
+  :root {
+    --bg: #fbfbfa; --fg: #1d1d1f; --muted: #6b6b70; --line: #e4e4e0; --card: #ffffff;
+    --pq: #1a7f45; --pq-bg: #e5f4ea; --cl: #b42318; --cl-bg: #fbe9e7; --un: #8a8a8f; --un-bg: #efefed;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113; --fg: #ececee; --muted: #9a9aa2; --line: #2a2a2f; --card: #18181b;
+      --pq: #4cc27a; --pq-bg: #143322; --cl: #f0705f; --cl-bg: #3a1a16; --un: #8a8a90; --un-bg: #242428;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 17px; margin: 32px 0 10px; }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); }
+  a { color: inherit; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 6px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 30px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .stat.pq b { color: var(--pq); } .stat.cl b { color: var(--cl); } .stat.un b { color: var(--un); }
+  .changes { list-style: none; padding: 0; margin: 0; }
+  .changes li { padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px;
+                background: var(--card); font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+  .controls button, .controls input { font: inherit; font-size: 14px; border: 1px solid var(--line);
+    background: var(--card); color: var(--fg); border-radius: 8px; padding: 6px 12px; }
+  .controls button[aria-pressed="true"] { border-color: var(--fg); }
+  .controls input { flex: 1 1 200px; min-width: 0; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-weight: 600; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  td.host { font-family: var(--mono); font-size: 13px; }
+  .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .pill.pq { color: var(--pq); background: var(--pq-bg); } .pill.cl { color: var(--cl); background: var(--cl-bg); }
+  .pill.un { color: var(--un); background: var(--un-bg); }
+  .dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; background: var(--un-bg); }
+  .dot.pq { background: var(--pq); } .dot.cl { background: var(--cl); }
+  footer { margin-top: 32px; font-size: 13px; }
+  code { font-family: var(--mono); font-size: 13px; }
+  @media (max-width: 560px) { .stats { grid-template-columns: 1fr; } h1 { font-size: 23px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Post-quantum scoreboard</h1>
+  <p class="muted">Which developer endpoints negotiate a post-quantum key exchange (ML-KEM) when a client offers one. One handshake per endpoint, no data sent. Scanned daily with <a href="https://github.com/Vistara-Labs/qday-machine">qday</a>.</p>
+  <p class="muted" id="meta">Loading…</p>
+
+  <div class="stats">
+    <div class="stat pq"><b id="n-pq">–</b>post-quantum</div>
+    <div class="stat cl"><b id="n-cl">–</b>classical</div>
+    <div class="stat un"><b id="n-un">–</b>unreachable</div>
+  </div>
+
+  <h2>Changed since the previous scan</h2>
+  <ul class="changes" id="changes"><li class="muted">Loading…</li></ul>
+
+  <h2>All endpoints</h2>
+  <div class="controls" role="group" aria-label="Filter">
+    <button data-f="all" aria-pressed="true">All</button>
+    <button data-f="cl" aria-pressed="false">Classical</button>
+    <button data-f="pq" aria-pressed="false">Post-quantum</button>
+    <input id="q" type="search" placeholder="Filter by host" aria-label="Filter by host">
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Endpoint</th><th>Status</th><th>Key exchange</th><th>History (oldest → newest)</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <footer class="muted">
+    <p><b>What this measures:</b> the key-exchange group the server picks when the client offers ML-KEM first. TLS 1.2 cannot do post-quantum. For SSH, whether the server offers ML-KEM or sntrup. It does not cover certificates or signatures, which are still classical everywhere.</p>
+    <p><b>What it does not say:</b> no elliptic curve is publicly broken. Results can differ by network and by day; each snapshot names its vantage point.</p>
+    <p>Run it yourself: <code>qday scan</code>, or <code>qday scan .</code> for your own project.</p>
+  </footer>
+</main>
+<script>
+(async function () {
+  const $ = (id) => document.getElementById(id);
+  const key = (r) => (r.protocol === "ssh" ? "ssh://" : "") + r.host + ((r.protocol === "tls" && r.port !== 443) || (r.protocol === "ssh" && r.port !== 22) ? ":" + r.port : "");
+  const status = (r) => (r.unreachable ? "un" : r.pq ? "pq" : "cl");
+  const label = { pq: "post-quantum", cl: "classical", un: "unreachable" };
+  const kex = (r) => r.unreachable ? (r.detail || "") : r.version === "TLS1.2" ? "TLS 1.2 · " + (r.group || "") : (r.group || "");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  let snaps;
+  try {
+    const names = await (await fetch("data/index.json", { cache: "no-store" })).json();
+    snaps = await Promise.all(names.map(async (n) => ({ name: n, ...(await (await fetch("data/" + n)).json()) })));
+  } catch (e) {
+    $("meta").textContent = "Could not load scan data.";
+    $("changes").innerHTML = "";
+    return;
+  }
+  if (!snaps.length) { $("meta").textContent = "No scans yet."; return; }
+  const latest = snaps[snaps.length - 1];
+  const prev = snaps.length > 1 ? snaps[snaps.length - 2] : null;
+  $("meta").textContent = "Latest scan " + latest.scanned_at.replace("T", " ").replace("Z", " UTC") +
+    " · vantage: " + (latest.vantage || "unknown") + " · " + snaps.length + " snapshot" + (snaps.length > 1 ? "s" : "");
+  $("n-pq").textContent = latest.counts.post_quantum;
+  $("n-cl").textContent = latest.counts.classical;
+  $("n-un").textContent = latest.counts.unreachable;
+
+  const byKey = snaps.map((s) => new Map(s.results.map((r) => [key(r), r])));
+  const ch = $("changes");
+  ch.innerHTML = "";
+  if (!prev) {
+    ch.innerHTML = '<li class="muted">Only one snapshot so far.</li>';
+  } else {
+    const a = byKey[byKey.length - 2], b = byKey[byKey.length - 1];
+    const lines = [];
+    for (const [k, r] of b) {
+      const o = a.get(k);
+      if (!o || status(o) === status(r) || status(o) === "un" || status(r) === "un") continue;
+      lines.push((status(r) === "pq" ? "✅ " : "❌ ") + k + ": " + label[status(o)] + " (" + kex(o) + ") → " + label[status(r)] + " (" + kex(r) + ")");
+    }
+    if (!lines.length) ch.innerHTML = '<li class="muted">No endpoint changed between the last two scans.</li>';
+    for (const l of lines) { const li = document.createElement("li"); li.textContent = l; ch.appendChild(li); }
+    const note = document.createElement("li");
+    note.className = "muted";
+    note.textContent = "Compared " + prev.scanned_at.replace("T", " ").replace("Z", " UTC") + " (" + (prev.vantage || "unknown") + ") with the latest scan.";
+    ch.appendChild(note);
+  }
+
+  const rank = { cl: 0, pq: 1, un: 2 };
+  const rows = latest.results.slice().sort((x, y) => rank[status(x)] - rank[status(y)] || key(x).localeCompare(key(y)));
+  let filter = "all";
+  function render() {
+    const q = $("q").value.trim().toLowerCase();
+    $("rows").innerHTML = rows.filter((r) => (filter === "all" || status(r) === filter) && key(r).includes(q)).map((r) => {
+      const k = key(r), s = status(r);
+      const dots = byKey.slice(-30).map((m) => { const h = m.get(k); return '<span class="dot ' + (h ? status(h) : "") + '" title="' + (h ? label[status(h)] : "not scanned") + '"></span>'; }).join("");
+      return '<tr><td class="host">' + esc(k) + '</td><td><span class="pill ' + s + '">' + label[s] + '</span></td><td>' + esc(kex(r)) + '</td><td><span class="dots">' + dots + "</span></td></tr>";
+    }).join("");
+  }
+  document.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => {
+    filter = b.dataset.f;
+    document.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    render();
+  }));
+  $("q").addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>

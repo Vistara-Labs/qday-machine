@@ -1,0 +1,16 @@
+pqup kexalgorithms: ^mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com
+pqup openssl-groups: X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024:MLKEM1024:x25519:secp256r1:secp384r1
+pqup ssh-needs-key github.com: mlkem768x25519-sha256. SSH would be end-to-end post-quantum, but this machine has no accepted key.
+  check:  ssh -T git@github.com
+  create: ssh-keygen -t ed25519
+  add:    https://github.com/settings/keys
+  then rerun pqup. https://github.com/ remotes switch to SSH.
+pqup ssh-needs-key-gitlab gitlab.com: mlkem768x25519-sha256. SSH would be end-to-end post-quantum, but this machine has no accepted key.
+  check:  ssh -T git@gitlab.com
+  create: ssh-keygen -t ed25519
+  add:    https://gitlab.com/settings/keys
+  then rerun pqup. https://gitlab.com/ remotes switch to SSH.
+pqup blocked github.com: TLSv1.3 X25519; the vendor holds this back. No end-to-end fix from this machine.
+pqup blocked registry.npmjs.org: TLSv1.2 X25519; the vendor holds this back. No end-to-end fix from this machine.
+pqup blocked api.stripe.com: TLSv1.3 X25519; the vendor holds this back. No end-to-end fix from this machine.
+pqup blocked production.cloudflare.docker.com: TLSv1.2 X25519; the vendor holds this back. No end-to-end fix from this machine.

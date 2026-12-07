@@ -1,0 +1,17 @@
+Q-DAY  who is holding you back
+2026-12-07 14:29 UTC
+
+post-quantum end to end
+  pypi.org  X25519MLKEM768
+  files.pythonhosted.org  X25519MLKEM768
+  api.anthropic.com  X25519MLKEM768
+
+blocked by the vendor
+  github.com  secp256r1
+  registry.npmjs.org  TLS1.2
+  api.stripe.com  x25519
+  production.cloudflare.docker.com  TLS1.2
+
+3 of 7 connections post-quantum end to end; 4 blocked by GitHub, npm, Stripe, Docker
+
+Simulation. No curve is publicly confirmed broken.

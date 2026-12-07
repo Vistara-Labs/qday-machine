@@ -1,0 +1,2 @@
+# hostname list (api2.amplitude.com etc.), not a key
+internal/scan/endpoints.go:generic-api-key:34

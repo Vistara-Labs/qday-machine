@@ -1,0 +1,12 @@
+{"tool":"git clone","phase":"enforce","from":0,"to":1}
+{"tool":"pip install","phase":"enforce","from":1,"to":3}
+{"tool":"curl api.anthropic.com","phase":"enforce","from":3,"to":4}
+{"tool":"npm install","phase":"enforce","from":4,"to":5}
+{"tool":"curl api.stripe.com","phase":"enforce","from":5,"to":6}
+{"tool":"docker registry CDN","phase":"enforce","from":6,"to":7}
+{"tool":"git clone","phase":"recover","from":9,"to":10}
+{"tool":"pip install","phase":"recover","from":10,"to":12}
+{"tool":"curl api.anthropic.com","phase":"recover","from":12,"to":13}
+{"tool":"npm install","phase":"recover","from":13,"to":14}
+{"tool":"curl api.stripe.com","phase":"recover","from":14,"to":15}
+{"tool":"docker registry CDN","phase":"recover","from":15,"to":16}

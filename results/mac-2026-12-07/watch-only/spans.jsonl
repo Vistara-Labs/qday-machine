@@ -1,0 +1,6 @@
+{"tool":"git clone","phase":"observe","from":0,"to":1}
+{"tool":"pip install","phase":"observe","from":1,"to":3}
+{"tool":"curl api.anthropic.com","phase":"observe","from":3,"to":4}
+{"tool":"npm install","phase":"observe","from":4,"to":5}
+{"tool":"curl api.stripe.com","phase":"observe","from":5,"to":6}
+{"tool":"docker registry CDN","phase":"observe","from":6,"to":7}

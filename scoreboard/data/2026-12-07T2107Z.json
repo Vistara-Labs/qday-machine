@@ -1,0 +1,1409 @@
+{
+  "scanned_at": "2026-12-07T21:07:57Z",
+  "counts": {
+    "classical": 34,
+    "post_quantum": 105,
+    "unreachable": 1
+  },
+  "results": [
+    {
+      "host": "api.github.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "api.githubcopilot.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "api.honeycomb.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.2",
+      "group": "CurveP256",
+      "pq": false,
+      "unreachable": false,
+      "detail": "TLS 1.2 or earlier"
+    },
+    {
+      "host": "api.mailgun.net",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.2",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "TLS 1.2 or earlier"
+    },
+    {
+      "host": "api.postmarkapp.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "api.segment.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "api.sendgrid.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "api.stripe.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "api2.amplitude.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "api2.cursor.sh",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "app.terraform.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "archive.ubuntu.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "cdn-lfs.hf.co",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "codeload.github.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "cognito-idp.us-east-1.amazonaws.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "dev.azure.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "CurveP521",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "events.pagerduty.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "CurveP256",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "ghcr.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "github.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "graph.microsoft.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "CurveP384",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "hooks.slack.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "lambda.us-east-1.amazonaws.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "login.microsoftonline.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "CurveP384",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "management.azure.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "CurveP521",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "mcr.microsoft.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "CurveP521",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "plugins.gradle.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.2",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "TLS 1.2 or earlier"
+    },
+    {
+      "host": "production.cloudflare.docker.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.2",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "TLS 1.2 or earlier"
+    },
+    {
+      "host": "production.plaid.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.2",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "TLS 1.2 or earlier"
+    },
+    {
+      "host": "quay.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "services.gradle.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.2",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "TLS 1.2 or earlier"
+    },
+    {
+      "host": "slack.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "ssh.dev.azure.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "CurveP384",
+      "pq": false,
+      "unreachable": false,
+      "detail": "classical key exchange"
+    },
+    {
+      "host": "ssh.dev.azure.com",
+      "port": 22,
+      "protocol": "ssh",
+      "version": "SSH",
+      "group": "diffie-hellman-group14-sha256",
+      "pq": false,
+      "unreachable": false,
+      "detail": "no post-quantum key exchange offered"
+    },
+    {
+      "host": "vs-ssh.visualstudio.com",
+      "port": 22,
+      "protocol": "ssh",
+      "version": "SSH",
+      "group": "diffie-hellman-group14-sha256",
+      "pq": false,
+      "unreachable": false,
+      "detail": "no post-quantum key exchange offered"
+    },
+    {
+      "host": "accounts.google.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.anthropic.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.atlassian.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.box.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.braintreegateway.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.clerk.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.cloudflare.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.cohere.ai",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.coinbase.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.datadoghq.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.digitalocean.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.dropboxapi.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.figma.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.fly.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.groq.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.heroku.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.hetzner.cloud",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.hubapi.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.intercom.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.lemonsqueezy.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.linear.app",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.linode.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.mistral.ai",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.mixpanel.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.netlify.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.newrelic.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.notion.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.nuget.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.openai.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.paddle.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.paypal.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.render.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.replicate.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.resend.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.snyk.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.supabase.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.telegram.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.together.xyz",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.twilio.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.vercel.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.wise.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.workos.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.zoom.us",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "app.launchdarkly.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "appleid.apple.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "auth.atlassian.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "auth.docker.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "auth0.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "bitbucket.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "buildkite.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "circleci.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "cloud.mongodb.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "cloudkms.googleapis.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "codeberg.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "codecov.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "compute.googleapis.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "connect.squareup.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "crates.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "cursor.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "deb.debian.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "discord.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "dynamodb.us-east-1.amazonaws.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "ec2.us-east-1.amazonaws.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "email.us-east-1.amazonaws.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "files.pythonhosted.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "firebase.googleapis.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "gcr.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "generativelanguage.googleapis.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "gitlab.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "grafana.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "graph.facebook.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "hex.pm",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "huggingface.co",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "iam.amazonaws.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "index.crates.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "kms.us-east-1.amazonaws.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "oauth2.googleapis.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "okta.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "openrouter.ai",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "proxy.golang.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "pub.dev",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "public.ecr.aws",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "pypi.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "railway.app",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "registry-1.docker.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "registry.k8s.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "registry.npmjs.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "registry.yarnpkg.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "repo.maven.apache.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "repo.packagist.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "repo1.maven.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "rubygems.org",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "s3.amazonaws.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "secretsmanager.us-east-1.amazonaws.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "sentry.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "sonarcloud.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "bitbucket.org",
+      "port": 22,
+      "protocol": "ssh",
+      "version": "SSH",
+      "group": "mlkem768x25519-sha256",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum offered"
+    },
+    {
+      "host": "codeberg.org",
+      "port": 22,
+      "protocol": "ssh",
+      "version": "SSH",
+      "group": "mlkem768x25519-sha256",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum offered"
+    },
+    {
+      "host": "git.sr.ht",
+      "port": 22,
+      "protocol": "ssh",
+      "version": "SSH",
+      "group": "mlkem768x25519-sha256",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum offered"
+    },
+    {
+      "host": "github.com",
+      "port": 22,
+      "protocol": "ssh",
+      "version": "SSH",
+      "group": "mlkem768x25519-sha256",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum offered"
+    },
+    {
+      "host": "gitlab.com",
+      "port": 22,
+      "protocol": "ssh",
+      "version": "SSH",
+      "group": "mlkem768x25519-sha256",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum offered"
+    },
+    {
+      "host": "static.crates.io",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "storage.googleapis.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "sts.amazonaws.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "us.i.posthog.com",
+      "port": 443,
+      "protocol": "tls",
+      "version": "TLS1.3",
+      "group": "X25519MLKEM768",
+      "pq": true,
+      "unreachable": false,
+      "detail": "post-quantum end to end"
+    },
+    {
+      "host": "api.neon.tech",
+      "port": 443,
+      "protocol": "tls",
+      "pq": false,
+      "unreachable": true,
+      "detail": "unreachable"
+    }
+  ],
+  "vantage": "Apple M4 Mac (author's network)"
+}

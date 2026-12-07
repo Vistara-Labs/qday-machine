@@ -1,0 +1,3 @@
+{"time":"2026-12-07T14:30:13.342256034Z","dest":"20.207.73.82:22","sni":"","protocol":"ssh","group":"ecdh-sha2-nistp256","verdict":"kill","reason":"classical-only key exchange ecdh-sha2-nistp256"}
+{"time":"2026-12-07T14:30:13.779487993Z","dest":"20.207.73.82:22","sni":"","protocol":"ssh","group":"mlkem768x25519-sha256","verdict":"allow","reason":"post-quantum or hybrid key exchange"}
+{"time":"2026-12-07T14:30:15.754474652Z","dest":"20.207.73.82:22","sni":"","protocol":"ssh","group":"mlkem768x25519-sha256","verdict":"allow","reason":"post-quantum or hybrid key exchange"}

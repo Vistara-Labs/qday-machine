@@ -1,0 +1,14 @@
+3 of 7 connections post-quantum end to end; 4 blocked by GitHub, npm, Stripe, Docker
+git clone [dead]
+  github.com: negotiated secp256r1, classical-only, killed
+pip install [pq]
+  pypi.org: negotiated X25519MLKEM768, post-quantum, allowed
+  files.pythonhosted.org: negotiated X25519MLKEM768, post-quantum, allowed
+curl api.anthropic.com [pq]
+  api.anthropic.com: negotiated X25519MLKEM768, post-quantum, allowed
+npm install [dead]
+  registry.npmjs.org: TLS 1.2 or earlier; killed
+curl api.stripe.com [dead]
+  api.stripe.com: negotiated x25519, classical-only, killed
+docker registry CDN [dead]
+  production.cloudflare.docker.com: TLS 1.2 or earlier; killed

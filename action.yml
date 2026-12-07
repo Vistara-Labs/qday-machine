@@ -1,0 +1,60 @@
+name: qday post-quantum check
+description: Which services your project depends on negotiate post-quantum key exchange (ML-KEM)? Handshake only, no data sent.
+author: Vistara Labs
+branding:
+  icon: shield
+  color: green
+inputs:
+  path:
+    description: Project directory to read manifests, lockfiles, Dockerfiles and git remotes from.
+    default: "."
+  hosts:
+    description: Extra targets, space-separated (host, host:port, https://..., ssh://host).
+    default: ""
+  fail-on-classical:
+    description: Fail the step if any reachable endpoint is still classical.
+    default: "false"
+outputs:
+  classical:
+    description: Number of classical endpoints.
+    value: ${{ steps.scan.outputs.classical }}
+  post-quantum:
+    description: Number of post-quantum endpoints.
+    value: ${{ steps.scan.outputs.post_quantum }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v5
+      with:
+        go-version-file: ${{ github.action_path }}/go.mod
+        cache: false
+    - name: Build qday
+      shell: bash
+      run: cd "$GITHUB_ACTION_PATH" && go build -o "$RUNNER_TEMP/qday" ./cmd/qday
+    - name: Scan
+      id: scan
+      shell: bash
+      env:
+        QDAY_PATH: ${{ inputs.path }}
+        QDAY_HOSTS: ${{ inputs.hosts }}
+        QDAY_FAIL: ${{ inputs.fail-on-classical }}
+      run: |
+        set -u
+        read -r -a extra <<< "$QDAY_HOSTS"
+        out="$RUNNER_TEMP/qday.json"
+        {
+          echo "## Post-quantum key exchange check"
+          echo
+          "$RUNNER_TEMP/qday" scan "$QDAY_PATH" "${extra[@]}" --markdown --out-json "$out"
+          echo
+          echo "_Key exchange only. Classical means the server picked a non-ML-KEM group or TLS 1.2. No curve is publicly broken._"
+        } >> "$GITHUB_STEP_SUMMARY"
+        jq -r '.results[] | select(.pq == false and .unreachable == false) |
+          "::warning title=Classical key exchange::\(.protocol)://\(.host):\(.port) negotiated \(.group // "unknown") \(.version // "")\(if (.sources // []) == [] then "" else " (found in \(.sources | join(", ")))" end)"' "$out"
+        classical=$(jq '.counts.classical' "$out")
+        echo "classical=$classical" >> "$GITHUB_OUTPUT"
+        echo "post_quantum=$(jq '.counts.post_quantum' "$out")" >> "$GITHUB_OUTPUT"
+        if [ "$QDAY_FAIL" = "true" ] && [ "$classical" -gt 0 ]; then
+          echo "::error::$classical endpoint(s) still use classical key exchange"
+          exit 1
+        fi

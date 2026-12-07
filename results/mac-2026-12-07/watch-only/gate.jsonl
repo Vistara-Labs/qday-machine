@@ -1,0 +1,7 @@
+{"time":"2026-12-07T14:26:45.676368363Z","dest":"4.187.247.160:443","sni":"github.com","protocol":"tls","group":"secp256r1","group_id":"0x0017","verdict":"classical","reason":"classical-only key exchange secp256r1; logged, not killed"}
+{"time":"2026-12-07T14:26:48.410336868Z","dest":"151.101.0.223:443","sni":"pypi.org","protocol":"tls","group":"X25519MLKEM768","group_id":"0x11EC","verdict":"allow","reason":"post-quantum or hybrid key exchange"}
+{"time":"2026-12-07T14:26:48.532527863Z","dest":"167.82.56.223:443","sni":"files.pythonhosted.org","protocol":"tls","group":"X25519MLKEM768","group_id":"0x11EC","verdict":"allow","reason":"post-quantum or hybrid key exchange"}
+{"time":"2026-12-07T14:26:48.792214306Z","dest":"160.79.104.10:443","sni":"api.anthropic.com","protocol":"tls","group":"X25519MLKEM768","group_id":"0x11EC","verdict":"allow","reason":"post-quantum or hybrid key exchange"}
+{"time":"2026-12-07T14:26:49.647597808Z","dest":"104.16.11.34:443","sni":"registry.npmjs.org","protocol":"tls","group":"TLS1.2","verdict":"classical","reason":"TLS 1.2 or earlier; logged, not killed"}
+{"time":"2026-12-07T14:26:51.064024573Z","dest":"198.137.150.21:443","sni":"api.stripe.com","protocol":"tls","group":"x25519","group_id":"0x001D","verdict":"classical","reason":"classical-only key exchange x25519; logged, not killed"}
+{"time":"2026-12-07T14:26:51.247261941Z","dest":"104.16.101.215:443","sni":"production.cloudflare.docker.com","protocol":"tls","group":"TLS1.2","verdict":"classical","reason":"TLS 1.2 or earlier; logged, not killed"}

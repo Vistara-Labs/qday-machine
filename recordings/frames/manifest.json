@@ -1,0 +1,104 @@
+{
+  "fps": 2.0,
+  "width": 1440,
+  "height": 768,
+  "cast": "qday-run1.cast",
+  "frames": [
+    {
+      "file": "frame_00000.png",
+      "t": 0.0
+    },
+    {
+      "file": "frame_00001.png",
+      "t": 0.5
+    },
+    {
+      "file": "frame_00002.png",
+      "t": 1.0
+    },
+    {
+      "file": "frame_00003.png",
+      "t": 1.5
+    },
+    {
+      "file": "frame_00004.png",
+      "t": 2.0
+    },
+    {
+      "file": "frame_00005.png",
+      "t": 2.5
+    },
+    {
+      "file": "frame_00006.png",
+      "t": 3.0
+    },
+    {
+      "file": "frame_00007.png",
+      "t": 3.5
+    },
+    {
+      "file": "frame_00008.png",
+      "t": 4.0
+    },
+    {
+      "file": "frame_00009.png",
+      "t": 4.5
+    },
+    {
+      "file": "frame_00010.png",
+      "t": 5.0
+    },
+    {
+      "file": "frame_00011.png",
+      "t": 5.5
+    },
+    {
+      "file": "frame_00012.png",
+      "t": 6.0
+    },
+    {
+      "file": "frame_00013.png",
+      "t": 6.5
+    },
+    {
+      "file": "frame_00014.png",
+      "t": 7.0
+    },
+    {
+      "file": "frame_00015.png",
+      "t": 7.5
+    },
+    {
+      "file": "frame_00016.png",
+      "t": 8.0
+    },
+    {
+      "file": "frame_00017.png",
+      "t": 8.5
+    },
+    {
+      "file": "frame_00018.png",
+      "t": 9.0
+    },
+    {
+      "file": "frame_00019.png",
+      "t": 9.5
+    },
+    {
+      "file": "frame_00020.png",
+      "t": 10.0
+    },
+    {
+      "file": "frame_00021.png",
+      "t": 10.5
+    },
+    {
+      "file": "frame_00022.png",
+      "t": 11.0
+    },
+    {
+      "file": "frame_00023.png",
+      "t": 11.5
+    }
+  ]
+}

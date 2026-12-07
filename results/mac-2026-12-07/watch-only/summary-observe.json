@@ -1,0 +1,126 @@
+{
+  "phase": "observe",
+  "tools": [
+    {
+      "tool": "curl api.anthropic.com",
+      "phase": "observe",
+      "status": "pq",
+      "lines": [
+        {
+          "sni": "api.anthropic.com",
+          "dest": "160.79.104.10:443",
+          "protocol": "tls",
+          "group": "X25519MLKEM768",
+          "verdict": "allow",
+          "reason": "post-quantum or hybrid key exchange"
+        }
+      ]
+    },
+    {
+      "tool": "curl api.stripe.com",
+      "phase": "observe",
+      "status": "classical",
+      "lines": [
+        {
+          "sni": "api.stripe.com",
+          "dest": "198.137.150.21:443",
+          "protocol": "tls",
+          "group": "x25519",
+          "verdict": "classical",
+          "reason": "classical-only key exchange x25519; logged, not killed"
+        }
+      ]
+    },
+    {
+      "tool": "docker registry CDN",
+      "phase": "observe",
+      "status": "classical",
+      "lines": [
+        {
+          "sni": "production.cloudflare.docker.com",
+          "dest": "104.16.101.215:443",
+          "protocol": "tls",
+          "group": "TLS1.2",
+          "verdict": "classical",
+          "reason": "TLS 1.2 or earlier; logged, not killed"
+        }
+      ]
+    },
+    {
+      "tool": "git clone",
+      "phase": "observe",
+      "status": "classical",
+      "lines": [
+        {
+          "sni": "github.com",
+          "dest": "4.187.247.160:443",
+          "protocol": "tls",
+          "group": "secp256r1",
+          "verdict": "classical",
+          "reason": "classical-only key exchange secp256r1; logged, not killed"
+        }
+      ]
+    },
+    {
+      "tool": "npm install",
+      "phase": "observe",
+      "status": "classical",
+      "lines": [
+        {
+          "sni": "registry.npmjs.org",
+          "dest": "104.16.11.34:443",
+          "protocol": "tls",
+          "group": "TLS1.2",
+          "verdict": "classical",
+          "reason": "TLS 1.2 or earlier; logged, not killed"
+        }
+      ]
+    },
+    {
+      "tool": "pip install",
+      "phase": "observe",
+      "status": "pq",
+      "lines": [
+        {
+          "sni": "files.pythonhosted.org",
+          "dest": "167.82.56.223:443",
+          "protocol": "tls",
+          "group": "X25519MLKEM768",
+          "verdict": "allow",
+          "reason": "post-quantum or hybrid key exchange"
+        },
+        {
+          "sni": "pypi.org",
+          "dest": "151.101.0.223:443",
+          "protocol": "tls",
+          "group": "X25519MLKEM768",
+          "verdict": "allow",
+          "reason": "post-quantum or hybrid key exchange"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "client": 7,
+    "post_quantum": 3,
+    "tunnel": 0,
+    "killed": 0,
+    "classical": 4,
+    "errors": 0,
+    "labeled_classical": 0,
+    "last_hop_pq": 0,
+    "end_to_end": 3,
+    "blocked": 4,
+    "blocked_by": [
+      "GitHub",
+      "npm",
+      "Stripe",
+      "Docker"
+    ],
+    "tools": 6,
+    "tools_dead": 0,
+    "tools_pq": 2,
+    "tools_tunnel": 0
+  },
+  "text": ""
+}

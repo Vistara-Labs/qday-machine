@@ -1,0 +1,31 @@
+name: scoreboard
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: scoreboard
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go build -o qday ./cmd/qday
+      - name: Scan
+        run: |
+          stamp=$(date -u +%Y-%m-%dT%H%MZ)
+          ./qday scan --git --json \
+            | jq --arg v "GitHub Actions ubuntu-latest (US)" '. + {vantage: $v}' \
+            > "scoreboard/data/$stamp.json"
+          (cd scoreboard/data && ls -1 2*.json | sort | jq -R . | jq -s . > index.json)
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scoreboard/data
+          git commit -m "scoreboard: $(date -u +%F)" || exit 0
+          git push

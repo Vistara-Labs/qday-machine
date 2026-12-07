@@ -1,0 +1,1 @@
+qday on (enforce): redirected TCP 22 and 443; UDP 443 rejected; log /var/lib/qday/gate.jsonl
