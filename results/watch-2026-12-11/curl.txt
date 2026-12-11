@@ -1,0 +1,32 @@
+qday watch - curl api.anthropic.com api.stripe.com
+  classical      TLS1.3  X25519                  api.anthropic.com
+  classical      TLS1.3  X25519                  api.stripe.com
+
+api.anthropic.com: this client did not offer a post-quantum group. A newer TLS stack might; the server still chooses.
+api.stripe.com: this client did not offer a post-quantum group. A newer TLS stack might; the server still chooses.
+
+blind spots
+  none observed
+
+qday watch
+curl api.anthropic.com api.stripe.com
+2026-12-11
+
+2 connections | 0 post-quantum | 2 classical
+
+classical
+  api.anthropic.com
+  TLS1.3  X25519
+  api.stripe.com
+  TLS1.3  X25519
+
+api.anthropic.com: this client did not offer a post-quantum group. A
+newer TLS stack might; the server still chooses.
+api.stripe.com: this client did not offer a post-quantum group. A newer
+TLS stack might; the server still chooses.
+
+blind spots
+  none observed
+
+No curve is publicly broken.
+Observation only. Decrypts nothing.

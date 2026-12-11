@@ -1,0 +1,27 @@
+qday watch - node check.js
+  post-quantum   TLS1.3  X25519MLKEM768          api.anthropic.com
+  classical      TLS1.3  X25519                  api.stripe.com
+
+api.stripe.com: the server chose X25519. No laptop setting changes a server's choice.
+
+blind spots
+  none observed
+
+qday watch
+node check.js
+2026-12-11
+
+2 connections | 1 post-quantum | 1 classical
+
+classical
+  api.stripe.com
+  TLS1.3  X25519
+
+api.stripe.com: the server chose X25519. No laptop setting changes a
+server's choice.
+
+blind spots
+  none observed
+
+No curve is publicly broken.
+Observation only. Decrypts nothing.

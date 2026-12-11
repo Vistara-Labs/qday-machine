@@ -267,60 +267,11 @@ func parseServerHelloBody(b []byte) (ServerHello, error) {
 }
 
 func clientHelloSNI(body []byte) (string, error) {
-	if len(body) < 35 {
-		return "", fmt.Errorf("%w: client hello short", errHandshake)
-	}
-	off := 34
-	sidLen := int(body[off])
-	off++
-	if off+sidLen+2 > len(body) {
-		return "", fmt.Errorf("%w: client session id", errHandshake)
-	}
-	off += sidLen
-	csLen := int(binary.BigEndian.Uint16(body[off:]))
-	off += 2
-	if off+csLen+1 > len(body) {
-		return "", fmt.Errorf("%w: cipher suites", errHandshake)
-	}
-	off += csLen
-	compLen := int(body[off])
-	off++
-	if off+compLen > len(body) {
-		return "", fmt.Errorf("%w: compression", errHandshake)
-	}
-	off += compLen
-	if off == len(body) {
-		return "", nil
-	}
-	if off+2 > len(body) {
-		return "", fmt.Errorf("%w: client extensions", errHandshake)
-	}
-	extLen := int(binary.BigEndian.Uint16(body[off:]))
-	off += 2
-	if off+extLen > len(body) {
-		return "", fmt.Errorf("%w: client extensions truncated", errHandshake)
-	}
-	exts, err := parseExtensions(body[off : off+extLen])
+	ch, err := parseClientHelloBody(body)
 	if err != nil {
 		return "", err
 	}
-	raw, ok := exts[extServerName]
-	if !ok || len(raw) < 5 {
-		return "", nil
-	}
-	// server_name list: uint16 length, then name_type, uint16 name_len, name.
-	listLen := int(binary.BigEndian.Uint16(raw[:2]))
-	if 2+listLen > len(raw) || listLen < 3 {
-		return "", fmt.Errorf("%w: sni", errHandshake)
-	}
-	if raw[2] != 0 {
-		return "", nil
-	}
-	nLen := int(binary.BigEndian.Uint16(raw[3:5]))
-	if 5+nLen > len(raw) {
-		return "", fmt.Errorf("%w: sni name", errHandshake)
-	}
-	return string(raw[5 : 5+nLen]), nil
+	return ch.SNI, nil
 }
 
 func parseExtensions(b []byte) (map[uint16][]byte, error) {

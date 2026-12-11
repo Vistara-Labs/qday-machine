@@ -4,3 +4,4 @@
 /libqdaymark.so
 /qday-state/
 *.test
+/qday-receipt.png

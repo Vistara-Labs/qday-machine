@@ -1,0 +1,24 @@
+qday watch - npm install
+  no handshake observed
+
+classical hosts: none
+
+blind spots
+  No connection reached the proxy. This tool may ignore HTTPS_PROXY, or it made no network connection.
+
+qday watch
+npm install
+2026-12-11
+
+0 connections | 0 post-quantum | 0 classical
+
+classical hosts: none
+
+No classical host in this run.
+
+blind spots
+  No connection reached the proxy. This tool may ignore HTTPS_PROXY, or
+  it made no network connection.
+
+No curve is publicly broken.
+Observation only. Decrypts nothing.

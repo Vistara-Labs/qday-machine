@@ -1,0 +1,32 @@
+qday watch - pip3 install six
+  classical      TLS1.3  X25519                  pypi.org
+  classical      TLS1.3  X25519                  files.pythonhosted.org
+
+pypi.org: this client did not offer a post-quantum group. A newer TLS stack might; the server still chooses.
+files.pythonhosted.org: this client did not offer a post-quantum group. A newer TLS stack might; the server still chooses.
+
+blind spots
+  none observed
+
+qday watch
+pip3 install six
+2026-12-11
+
+2 connections | 0 post-quantum | 2 classical
+
+classical
+  pypi.org
+  TLS1.3  X25519
+  files.pythonhosted.org
+  TLS1.3  X25519
+
+pypi.org: this client did not offer a post-quantum group. A newer TLS
+stack might; the server still chooses.
+files.pythonhosted.org: this client did not offer a post-quantum group.
+A newer TLS stack might; the server still chooses.
+
+blind spots
+  none observed
+
+No curve is publicly broken.
+Observation only. Decrypts nothing.
