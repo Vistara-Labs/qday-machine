@@ -1,0 +1,40 @@
+# Builds the qday binaries the install script downloads.
+# Cut a release with `goreleaser release --clean` from a tag. CI does not
+# publish one.
+version: 2
+
+project_name: qday
+
+builds:
+  - id: qday
+    main: ./cmd/qday
+    binary: qday
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - id: qday
+    formats: [tar.gz]
+    name_template: "{{ .ProjectName }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+snapshot:
+  version_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  disable: true

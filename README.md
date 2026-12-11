@@ -1,12 +1,33 @@
 # qday
 
+Stripe's API still answers with classical X25519. On 11 December 2026, 1 of 2 handshakes Node made from this machine was classical; api.anthropic.com negotiated X25519MLKEM768 ([`results/watch-2026-12-11/`](results/watch-2026-12-11/)).
+
+See which connections any command makes, and which of them use post-quantum key exchange.
+
+    qday watch -- npm install
+
+![Receipt from Node on 11 December 2026: 1 of 2 handshakes post-quantum, api.stripe.com classical X25519](docs/watch-receipt.png)
+
+It runs a local proxy, reads the key-exchange group each server picks (visible in the clear in TLS 1.3), and decrypts nothing.
+
+Install, no Docker, no root, no Go:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Vistara-Labs/qday-machine/main/install.sh | sh
+qday watch -- npm install
+```
+
+The script downloads a release binary (darwin-arm64, darwin-amd64, linux-amd64, linux-arm64) into `~/.local/bin`. `.goreleaser.yaml` builds those archives. A release has not been published from this change, so the script 404s until a tag is cut. Until then, with Go 1.27: `go build -o qday ./cmd/qday`.
+
+Honest caveats: observation only. No curve is publicly broken. Tools that ignore HTTPS_PROXY show as blind spots, not passes. A classical group means that is what was negotiated; if the client never offered a post-quantum group, the receipt says so, and that is not proof the server would refuse one. A server's choice can't be fixed from your laptop. For GitHub, switching git to SSH negotiates mlkem768x25519-sha256 on OpenSSH 9.9+ (`KexAlgorithms ^mlkem768x25519-sha256` under `Host github.com`). OpenSSH 9.6 on this machine negotiated `sntrup761x25519-sha512@openssh.com` instead, which is also a post-quantum hybrid.
+
+## Scan a project
+
 **Which of your dependencies actually use post-quantum key exchange?**
 
 qday checks from your machine. Point it at a project and it tells you which connections negotiate a post-quantum hybrid key (ML-KEM), which stay classical, and which it couldn't reach. It makes one handshake per endpoint. It does not install packages, log in anywhere, or change your network settings.
 
 ![qday fire drill: six developer tools through a post-quantum gate, then git over SSH fixed with one line](docs/demo.gif)
-
-## Try it in a minute
 
 Go 1.27+, macOS or Linux. No Docker, account or API key needed.
 

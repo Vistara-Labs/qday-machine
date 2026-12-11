@@ -1,0 +1,23 @@
+qday watch - ssh github.com
+  post-quantum   SSH     sntrup761x25519-sha512@openssh.com  github.com
+
+classical hosts: none
+
+blind spots
+  none observed
+
+qday watch
+ssh github.com
+2026-12-11
+
+1 connection | 1 post-quantum | 0 classical
+
+classical hosts: none
+
+No classical host in this run.
+
+blind spots
+  none observed
+
+No curve is publicly broken.
+Observation only. Decrypts nothing.

@@ -25,6 +25,7 @@ import (
 	"github.com/Vistara-Labs/qday-machine/internal/scan"
 	"github.com/Vistara-Labs/qday-machine/internal/summary"
 	"github.com/Vistara-Labs/qday-machine/internal/tunnel"
+	"github.com/Vistara-Labs/qday-machine/internal/watch"
 )
 
 // Main is the qday command.
@@ -34,6 +35,10 @@ func Main(args []string) int {
 		return 2
 	}
 	switch args[0] {
+	case "watch":
+		return cmdWatch(args[1:])
+	case "connect-stdio":
+		return watch.ConnectStdio(args[1:])
 	case "on":
 		return cmdOn(args[1:])
 	case "off":
@@ -678,8 +683,10 @@ func dedupe(ts []scan.Target) []scan.Target {
 }
 
 func usage() {
-	io.WriteString(os.Stderr, `qday — who is holding your tools back
+	io.WriteString(os.Stderr, `qday — which connections use post-quantum key exchange
 
+  qday watch -- <command>       receipt for that command's handshakes
+  qday scan [. | host ...]       which endpoints negotiate post-quantum (no Docker needed)
   qday on                        log only. Nothing is killed.
   qday on --enforce              drill: reset classical handshakes
   qday off
@@ -687,11 +694,10 @@ func usage() {
   qday pqup --shield-local       optional local-hop tunnel, not counted as post-quantum
   qday show                      the drill
   qday report                    text and PNG card
-  qday scan [. | host ...]       which endpoints negotiate post-quantum (no Docker needed)
   qday summary --phase enforce
   qday reset
 
-This simulates losing classical key exchange.
-No curve is publicly confirmed broken.
+qday watch relays bytes and decrypts nothing.
+No curve is publicly broken.
 `)
 }

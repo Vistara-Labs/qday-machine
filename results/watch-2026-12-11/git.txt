@@ -1,0 +1,27 @@
+qday watch - git clone github.com
+  classical      TLS1.3  secp256r1               github.com
+
+github.com: switch the remote to SSH, which negotiates mlkem768x25519-sha256 (OpenSSH 9.9+: `KexAlgorithms ^mlkem768x25519-sha256` under Host github.com).
+
+blind spots
+  none observed
+
+qday watch
+git clone github.com
+2026-12-11
+
+1 connection | 0 post-quantum | 1 classical
+
+classical
+  github.com
+  TLS1.3  secp256r1
+
+github.com: switch the remote to SSH, which negotiates
+mlkem768x25519-sha256 (OpenSSH 9.9+: `KexAlgorithms
+^mlkem768x25519-sha256` under Host github.com).
+
+blind spots
+  none observed
+
+No curve is publicly broken.
+Observation only. Decrypts nothing.
